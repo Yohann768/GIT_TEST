@@ -1,0 +1,25 @@
+name: Pipeline
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Vérifier les variables
+        env:
+          APP_USER: ${{ vars.USER }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+        run: |
+          echo "Pipeline lancé par $GITHUB_ACTOR"
+          test -n "$APP_USER"
+          test -n "$PASSWORD"
+          echo "La variable utilisateur et le secret sont disponibles."
